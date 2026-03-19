@@ -1,0 +1,21 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.6-dist/css/bootstrap.min.css' %}">
+
+    <title>Document</title>
+</head>
+<body>
+    <div class="container w-50 mt-5 mb-5 border-3 border-success bg-success p-5 rounded-5 text-light ">
+        <form action="" method="post" enctype='multipart/form-data'>
+            {% csrf_token %}
+            {{form|crispy}}
+            <button class="rounded-3 bg-success border-dark text-light" type='submit'>update</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}
+homepage
+{% endblock title %}
+
+{% block content  %}
+
+
+     <h1>welcome{% for name in myname %}
+         {{name}},
+         {% endfor %}</h1>
+     {% if age %}
+     <p>j'ai {{myage}} ans</p>
+     {% else %}
+     <p> age is not define</p>
+     {% endif %}
+
+
+{% endblock content%}

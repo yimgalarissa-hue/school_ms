@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.6-dist/css/bootstrap.min.css'%}">
+    <title>Document</title>
+</head>
+<body class="text-center m-5 w-100 p-5 bg-success text-light">
+   <h1>Details of student</h1>
+    <p>voulez-vous supprimer {{object}}</p>
+    <form action="" method="post">
+        {% csrf_token %}
+        
+        <button class='rounded-5 c' type= 'submit'>delete</button>
+    </form>   
+    
+    
+</body>
+</html>

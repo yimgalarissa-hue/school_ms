@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.6-dist/css/bootstrap.min.css'%}">
+    <title>Document</title>
+</head>
+<body class="container  justify-content-center text-light">
+    <h1 class="text-primary text-center pb-5">student list</h1>
+    <form action="" method="get">
+        {%csrf_token%}
+        <input type="text" name="q" placeholder="search here...">
+        <button class="">search</button>
+    </form>
+    <div class="row gap-5 w-75 mt-5">
+        {% for student in object_list %}
+        <div class="col bg-success rounded-4  ">
+            <p class="">Name:{{student.name}}</p>
+            <p class="">phone:{{student.phone_number}}</p>
+            <p class="">age:{{student.age}}</p>
+            <div class="d-flex justify-content-between text-decoration-none text-danger ">
+                <a class="text-decoration-none" href="{% url 'details' student.pk %}"> view details</a>
+                <a class="text-decoration-none" href="{% url 'delete' student.pk %}"> delete</a>
+                <a class="text-decoration-none " href="{% url 'update' student.pk %}"> update</a>
+         
+            </div>
+        </div>
+        {% empty %}
+        <p>no student found</p>
+        {% endfor %}
+
+    </div>
+</body>
+</html>

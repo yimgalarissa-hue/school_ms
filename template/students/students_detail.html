@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.6-dist/css/bootstrap.min.css' %}">
+    <title>Document</title>
+</head>
+<body class=" bg-success text-light">
+    <img src="{{object.image.url}}" height='200px' alt=''>
+    <h1 class="fw-bold pb-5 ">Details of {{object.name}}</h1>
+    <p class="r-5">age: {{object.age}}</p>
+    <p>gender: {{object.gender}}</p>
+    <p>phone: {{object.phone_number}}</p>
+    <p>classe: {{object.classe}}</p>
+    <p>age: {{object.age}}</p>
+    <small>created date: {{object.created_date}}</small>
+
+       <a href="{% url 'delete' object.pk %}"> delete</a>
+    
+    
+
+</body>
+</html>
